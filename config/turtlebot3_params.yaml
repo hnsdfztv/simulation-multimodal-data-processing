@@ -1,0 +1,37 @@
+kitti_converter_node:
+  ros__parameters:
+    # --- 输入数据源定义 ---
+    # 图像话题名称
+    image_topic: "/camera/image_raw"
+    # 激光雷达话题名称
+    lidar_topic: "/scan"
+    
+    # --- 坐标系定义 ---
+    # 目标坐标系 (我们希望将点云转换到哪个坐标系下)
+    target_frame: "camera_link" 
+    # 激光雷达原始坐标系 (注意: 对于TurtleBot3 Burger, LaserScan消息的frame_id是 'base_scan')
+    lidar_frame: "base_scan"
+
+    # --- 时空同步参数 ---
+    # 时间同步容差，单位：纳秒 (即10ms = 10,000,000 ns)
+    sync_tolerance_ns: 10000000 # 10ms
+
+    # --- 输出路径 ---
+    # 数据集的输出根目录
+    output_path: "/home/yyc/project-1/kitti_dataset" # 请修改为实际路径
+
+    processing_pipeline:
+      step: generate_annotations
+      enabled: true
+      format: kitti
+
+    # 仿真平台/传感器特有信息
+    platform_params:
+      camera_intrinsics: # 相机内参矩阵 K (3x3)
+        fx: 718.856
+        fy: 718.856
+        cx: 607.1928
+        cy: 185.2157
+      
+      # Gazebo适配器需要的额外信息
+      gazebo_ground_truth_topic: "/gazebo/model_states"
